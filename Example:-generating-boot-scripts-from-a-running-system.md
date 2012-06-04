@@ -156,3 +156,22 @@ Eshell V5.9  (abort with ^G)
  {stdlib,"ERTS  CXC 138 10","1.18"},
  {kernel,"ERTS  CXC 138 10","2.15"}]
 ```
+
+We can inspect the generated `test/releases/2/setup.conf`, and perhaps make changes or additions to it:
+
+```erlang
+[{name,"test"},
+ {apps,[{kernel,"2.15"},
+        {crypto,"2.1"},
+        {testapp,"2",[os_mon,snmp]},
+        {sasl,"2.2"},
+        {snmp,"4.21.4",load},
+        {stdlib,"1.18"}]},
+ {root,"/Users/uwiger/FL/git"},
+ {root,"/Users/uwiger/FL/git/setup/test"},
+ {env,[{sasl,[{releases_dir,"/Users/uwiger/FL/git/setup/test/releases"}]}]}].
+```
+
+Note how `setup` has figured out which roots to add (so-so - in this case, it didn't have to add the FL/git path), and noted that snmp was an included application, and therefore only needed to be loaded.
+
+A tiny detail is that `os_mon` is listed as an included application. This is because it was so in the testapp.app file, and the OTP app upgrade script changed the included_applications key (wrongly, in my opinion). Setup should detect that os_mon wasn't loaded, even if OTP doesn't. I will work on that.
