@@ -27,7 +27,7 @@ The `-name` option (mandatory) gives the release a name. The `-conf` option poin
 Now, we should have some files in the test/ directory:
 
 ```
-uwair:setup-test-120502 uwiger$ ls test/
+uwair:setup-test-120502 uwiger# ls test/
 setup_gen.eterm	start.boot	start.rel	start.script	sys.config
 ```
 
@@ -38,7 +38,7 @@ The `setup_gen.eterm` is a text file outlining the config options used for the s
 To make things interesting, we will start the system with embedded code loading. This means that all modules are loaded at boot time, and interactive code loading is disabled. This is a common approach for target systems, even though it makes things a bit harder while you're developing and testing (we'll get to that).
 
 ```erlang
-uwair:setup-test-120502 uwiger$ erl -boot test/start -config test/sys -mode embedded
+uwair:setup-test-120502 uwiger# erl -boot test/start -config test/sys -mode embedded
 Erlang R15B (erts-5.9) [source] [64-bit] [smp:4:4] [async-threads:0] [hipe] [kernel-poll:false]
 
 
